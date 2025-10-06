@@ -1,0 +1,69 @@
+﻿
+@using EntityLayer.Concrete
+@model List<Contact>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>İletişim sayfası Listeleme</h1>
+
+
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Görsel Sayfası</h4>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Ad</th>
+                            <th>Mail</th>
+                            <th>Mesaj</th>
+                            <th>Tarih</th>
+                            <th>Detay</th>
+                    
+
+                            <th>Sil</th>
+                            <th>Güncelle</th>
+                        </tr>
+
+                    </thead>
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @item.ContactId
+                                </td>
+                                <td>@item.ContactName</td>
+                                <td>@item.ContactEmail</td>
+                                <td>@item.ContactMessage</td>
+                                <td>@item.ContactDate</td>
+                                <td><a href="/Contact/Details/@item.ContactId" class="btn btn-primary">Mesaj Detay</a></td>
+
+                                <td>
+                                    <a href="/Contact/DeleteContact/@item.ContactId" class="btn btn-danger">Sil</a>
+                                </td>
+                                <td><a href="/Contact/UpdateContact/@item.ContactId" class="btn btn-primary">Güncelle</a></td>
+                              
+
+                            </tr>
+                        }
+
+
+                    </tbody>
+                </table>
+                <br />
+                <a href="/Contact/AddContact" class="btn btn-primary">Yeni İletişim Ekle</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+

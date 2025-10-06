@@ -1,0 +1,41 @@
+﻿
+
+@using EntityLayer.Concrete
+@model Announcement
+@{
+    ViewData["Title"] = "AddAnnouncement";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title"> Haber Ekleme Sayfası</h4>
+            <form method="post">
+                @Html.HiddenFor(x => x.AnnouncementId)  
+                <div class="form-group">
+                    <label for="exampleInputName1">Haber Başlığı</label>
+                    <input type="text" class="form-control" id="exampleInputName1" name="NewsTitle" value="@Model.NewsTitle">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail3">Haber Açıklaması</label>
+                    <input type="text" class="form-control" name="NewsDescription" value="@Model.NewsDescription">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Haber Tarihi</label>
+                    <input type="date" class="form-control" id="exampleInputName1" name="NewsDate" value="@Model.NewsDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Haber Görseli</label>
+                    <input type="text" class="form-control" name="NewsImage" value="~/MajesticAdmin-Free-Bootstrap-Admin-Template-master/template/images/faces/face1.jpg">
+                </div>
+
+                <button type="submit" class="btn btn-primary me-2">Submit</button>
+                <button class="btn btn-light">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>

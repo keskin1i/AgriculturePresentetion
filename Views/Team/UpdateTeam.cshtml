@@ -1,0 +1,54 @@
+﻿@model Team
+@{
+    ViewData["Title"] = "UpdateTeam";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Kişi Güncelleme Sayfası</h4>
+            <form method="post">
+                @Html.HiddenFor(x => x.TeamId)
+
+                <div class="form-group">
+                    <label for="exampleInputName1">Ad</label>
+                    <input type="text" class="form-control" id="exampleInputName1" name="PersonName" value="@Model.PersonName">
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleInputEmail3">Görsel</label>
+                    <input type="text" class="form-control" placeholder="Görsel" name="PersonImageUrl" value="@Model.PersonImageUrl">
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Görevi</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="PersonTitle">@Model.PersonTitle</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Facebook</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="FacebookUrl">@Model.FacebookUrl</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Twitter</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="TwitterUrl">@Model.TwitterUrl</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Instagram</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="InstagramUrl">@Model.InstagramUrl</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Website</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="WebsiteUrl">@Model.WebsiteUrl</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary me-2">Submit</button>
+                <a asp-action="Index" class="btn btn-light">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

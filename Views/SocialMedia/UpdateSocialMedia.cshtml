@@ -1,0 +1,35 @@
+﻿
+@model EntityLayer.Concrete.SocialMedia
+
+@{
+    ViewData["Title"] = "UpdateSocialMedia";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title"> Adres Ekleme Sayfası</h4>
+            <form method="post">
+                @Html.HiddenFor(model => model.SocialMediaId)
+                <div class="form-group">
+                    <label for="exampleInputName1">Title</label>
+                    <input type="text" class="form-control" id="exampleInputName1" name="AddressDescription1" value="@Model.Title">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputName1">Adres Açıklama 2</label>
+                    <input type="text" class="form-control" id="exampleInputName1" name="AddressDescription2" value="@Model.Url">
+                </div>
+
+             
+            
+
+                <button type="submit" class="btn btn-primary me-2">Submit</button>
+                <button class="btn btn-light">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+

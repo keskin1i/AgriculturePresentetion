@@ -1,0 +1,55 @@
+﻿
+@model Team
+@{
+    ViewData["Title"] = "AddTeam";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Takım Ekleme Sayfası</h4>
+            <form method="post">
+                <div class="form-group">
+                    <label for="exampleInputName1">Ad</label>
+                    <span asp-validation-for="PersonName" class="text-danger"></span>
+                    <input type="text" class="form-control" id="exampleInputName1"  name="PersonName">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail3">Görsel</label>
+                    <input type="text" class="form-control" placeholder="Görsel" name="PersonImageUrl" value="~/MajesticAdmin-Free-Bootstrap-Admin-Template-master/template/images/faces/face1.jpg">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Görevi</label>
+                    <span asp-validation-for="PersonTitle" class="text-danger"></span>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="PersonTitle"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Facebook</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="FacebookUrl"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="exampleTextarea1">Twitter</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="TwitterUrl"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">instagram</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="InstagramUrl"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Website</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" name="WebsiteUrl"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary me-2">Submit</button>
+                <button class="btn btn-light">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>

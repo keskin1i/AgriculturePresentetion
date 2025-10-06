@@ -1,0 +1,59 @@
+﻿@model EntityLayer.Concrete.Service
+@{
+    ViewData["Title"] = "UpdateService";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+@* <form method="post">
+    @Html.HiddenFor(x => x.ServiceId)
+    @Html.Label("Hizmet Başlığı")
+    <span asp-validation-for="ServiceTitle" class="text-danger">@ViewBag.TitleError</span>
+    @Html.TextBox("ServiceTitle", "", new { @class = "form-control" })
+    <br />
+    @Html.Label("Görsel")
+    <span asp-validation-for="ServiceImage" class="text-danger">@ViewBag.ImageError</span>
+    @Html.TextBox("ServiceImage", "", new { @class = "form-control" })
+    <br />
+    @Html.Label("Hizmet Açıklaması")
+    <span asp-validation-for="ServiceDescription" class="text-danger">@ViewBag.DescriptionError</span>
+    @Html.TextArea("ServiceDescription", "", new { @class = "form-control" })
+    <br />
+    <button type="submit" class="btn btn-success">Değişiklikleri Kaydet</button>
+    </form>
+ *@
+
+
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Hizmet Düzenleme Sayfası</h4>
+            <form method="post">
+                @Html.HiddenFor(x => x.ServiceId)
+
+                <div class="form-group">
+                    <label for="exampleInputName1">Hizmet Adı</label>
+                    @Html.TextBoxFor(x => x.ServiceTitle, new { @class = "form-control", id = "exampleInputName1", placeholder = "Hizmet Adı" })
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleInputEmail3">Görsel</label>
+                    @Html.TextBoxFor(x => x.ServiceImage, new { @class = "form-control", id = "exampleInputEmail3", placeholder = "Görsel" })
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Hizmet Açıklama</label>
+                    @Html.TextAreaFor(x => x.ServiceDescription, new { @class = "form-control", id = "exampleTextarea1", rows = "4", placeholder = "Hizmet Açıklama" })
+                </div>
+
+                <button type="submit" class="btn btn-primary me-2">Submit</button>
+                <a asp-action="Index" class="btn btn-light">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
