@@ -1,0 +1,61 @@
+﻿
+@using EntityLayer.Concrete
+@model List<About>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Hakkında Listeleme Sayfası</h4>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>AboutHistory</th>
+                            <th>AboutUs</th>
+                       
+                        
+
+                            <th>Sil</th>
+                            <th>Güncelle</th>
+                        </tr>
+
+                    </thead>
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @item.AboutId
+                                </td>
+                                <td>@item.AboutHistory</td>
+                                <td>@item.AboutUs</td>
+                            
+
+                                <td>
+                                    <a href="/About/DeleteAbout/@item.AboutId" class="btn btn-danger">Sil</a>
+                                </td>
+                                <td><a href="/About/UpdateAbout/@item.AboutId" class="btn btn-primary">Güncelle</a></td>
+
+                            </tr>
+                        }
+
+
+                    </tbody>
+                </table>
+                <br />
+                <a href="/About/AddAbout" class="btn btn-primary">Yeni Hakkında Ekle</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+

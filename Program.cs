@@ -29,6 +29,9 @@ builder.Services.AddScoped<IContatctDal, EfContactDal>();
 builder.Services.AddScoped<ISocialMediaService, SocialMediaMenager>();
 builder.Services.AddScoped<ISocialMediaDal, EfSocialMediaDal>();
 
+builder.Services.AddScoped<IAboutService, AboutMenager>();
+builder.Services.AddScoped<IAboutDal, EfAboutDal>();
+
 builder.Services.AddDbContext<AgricultureContext>();
 builder.Services.AddControllersWithViews();
 var app = builder.Build();
